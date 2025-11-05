@@ -1,25 +1,24 @@
 abstract class TemplateMethod {
-    protected MyArray myArray = new MyArray();
+    protected MyArray myArray;
 
-    public final void templateMethod(){
-        myArray.addNumInArray();
-
+    public void setMyArray(MyArray arr) {
+        this.myArray = arr;
+    }
+    public final int templateMethod() {
         int x = PrimitiveOperation1();
 
-        int[] arr = myArray.getArray();
-        int size = myArray.getSize();
-        for (int i = 0; i < size; i++) {
-            arr[i] -= x;
-            System.out.printf("Элемент [%d] после вычитания: %d\n", i, arr[i]);
+        int[] array = myArray.getArray();
+        for (int i = 0; i < array.length; i++) {
+            array[i] -= x;
         }
+        myArray.setArray(array);
 
         int result = PrimitiveOperation2();
 
         result *= x;
 
-        System.out.println("Результат: " + result);
+        return result;
     }
-
     protected abstract int PrimitiveOperation1();
     protected abstract int PrimitiveOperation2();
 }
